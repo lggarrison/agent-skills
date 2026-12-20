@@ -1,6 +1,6 @@
 ---
 name: github
-description: "GitHub pull request workflow. Use when opening a PR from a branch (then request a Copilot review and ask the user whether to watch the PR), updating a PR's title or body, or working through a PR review: read the PR and every comment, decide which comments are actionable, fix them, commit, push, update the PR body, reply to every comment, and request a new Copilot review, up to three Copilot rounds unless the user asks for more. Also use when asked to watch, monitor, or babysit a PR for new comments and CI failures until it's mergeable."
+description: "GitHub pull request workflow. Use when opening a PR from a branch (then request a Copilot review and ask the user whether to watch the PR), pushing changes to an existing PR, keeping its title and body current, or working through a PR review: read the PR and every comment, decide which comments are actionable, fix them, commit, push, update the PR body, reply to every comment, and request a new Copilot review, up to three Copilot rounds unless the user asks for more. Also use when asked to watch, monitor, or babysit a PR for new comments and CI failures until it's mergeable."
 ---
 
 # GitHub pull requests
@@ -174,23 +174,42 @@ gh api graphql -f query='mutation { resolveReviewThread(input: {threadId: "PRRT_
   Follow-ups, known limitations, anything reviewers should know.
   ```
 
-- Describe the PR's **current state**, not its history. When a later commit changes the
-  approach, rewrite the body to match. Don't add a changelog of review rounds to it.
-- Tick checklist items only after you've actually run that check.
+- Treat the PR body as a **living review document** for humans and Copilot. Describe
+  the current implementation, intent, and evidence. Integrate material discoveries into
+  the relevant sections rather than appending a changelog of review rounds.
+- Tick checklist items only when the evidence applies to the current head. Distinguish
+  passed, failed, pending, and not-run checks; remove or qualify stale results.
 - Never include secrets, tokens, internal hostnames, or environment variable values.
 
 ### When to update the title or body
 
-Update them whenever a push changes what the PR does: scope added or removed, approach
-changed, a public API renamed, verification steps changed, an issue newly closed. Edit
-both in a single call:
+After **every push to an open PR**, and before requesting or re-requesting any review,
+read the current title, body, full diff against the base, and verification evidence for
+the latest head. Also refresh the body when material clarification, decisions, or check
+results arrive without a push.
+
+- Update the summary and changes to reflect added, removed, or revised behavior, including
+  public APIs, migrations, configuration, and other reviewer-relevant details.
+- Fold in review findings that reveal important constraints or rationale, decisions,
+  known limitations, and remaining risks. Keep resolved comments in their threads; only
+  carry the durable information a fresh reviewer needs into the body.
+- Refresh reproduction steps, test results, and CI links or status for the current head.
+  Clearly distinguish implemented work from proposed or deferred work. Remove or correct
+  claims that no longer match the diff.
+- If the title and body are accurate and no material information has changed, leave them
+  alone; checking their accuracy is still mandatory.
+
+Edit both together when changes are needed:
 
 ```bash
 gh pr edit <n> --title "<new title>" --body-file <body.md>
 ```
 
-Before editing, re-read the current body (`gh pr view <n> --json body -q .body`) and keep
-anything a human added, such as screenshots, notes, or linked issues.
+Immediately before editing, re-read the current body
+(`gh pr view <n> --json body -q .body`) and preserve human additions such as screenshots,
+notes, and linked issues. If a human-added claim is no longer true, retain its relevant
+context and clarify the current state rather than silently deleting it. Verify the saved
+body matches the latest head before sending reviewers to it.
 
 ## PR review process
 
@@ -288,12 +307,11 @@ git push <head-remote> HEAD:<head-branch>
 If the push is rejected because the remote moved, run
 `git pull --no-rebase <head-remote> <head-branch>`, re-run the checks, and push again. Note the new commit SHA for the replies.
 
-### 7. Update the PR body if needed
+### 7. Refresh the PR title and body
 
-If the fixes changed the scope, the approach, the public surface, or the verification steps,
-update the title and body as described in
-[When to update the title or body](#when-to-update-the-title-or-body). If nothing like that
-changed, leave them alone.
+After the push, follow [When to update the title or body](#when-to-update-the-title-or-body),
+even if the original scope is unchanged. Integrate material information and verification
+evidence from the review round before asking for another review.
 
 ### 8. Reply to all the comments
 
@@ -327,7 +345,7 @@ reached and what's still open, and ask whether they want more rounds. If they do
 going up to the number they give. The limit stops Copilot from keeping the loop going
 with smaller and smaller issues.
 
-After the push and replies, ask Copilot to review the new head as described in
+After the push, PR body refresh, and replies, ask Copilot to review the new head as described in
 [Requesting a Copilot review](#requesting-a-copilot-review). Also re-request review from
 human reviewers whose "Request changes" you just addressed
 (`gh pr edit <n> --add-reviewer <login>`).
@@ -356,7 +374,10 @@ concurrency).
 1. **Don't double up.** Check the PR's requested reviewers and reviews first. If a Copilot
    review is already requested or running on the current head, for example because the
    repo asks Copilot to review every new PR, don't request another.
-2. **Request it:**
+2. **Refresh the PR body first.** Follow
+   [When to update the title or body](#when-to-update-the-title-or-body) so Copilot receives
+   the current intent, implementation, and evidence, including for direct review requests.
+3. **Request it:**
    - MCP: `request_copilot_review` with owner, repo, and PR number.
    - CLI: `gh pr edit <n> --add-reviewer @copilot`. This needs a recent `gh`. If it fails,
      use `gh api -X POST repos/OWNER/REPO/pulls/<n>/requested_reviewers -f 'reviewers[]=copilot-pull-request-reviewer[bot]'`.
@@ -365,7 +386,7 @@ concurrency).
      none does, the review runs at the repo's or organization's default level. Request it
      anyway and tell the user which level it ran at. Copilot's review overview says
      which.
-3. **If Copilot code review isn't enabled** for the repo, the request fails. Say so
+4. **If Copilot code review isn't enabled** for the repo, the request fails. Say so
    instead of retrying.
 
 ## Watching a PR
@@ -414,7 +435,10 @@ whichever branch happened to be checked out.
 4. **New comments or reviews?** Compare against what you've already handled. Keep track of
    the last comment ID or timestamp you processed. For anything new, run the
    [PR review process](#pr-review-process) from step 1.
-5. **Nothing new?** Don't post anything. Schedule the next check-in.
+5. **PR body current?** Refresh it as described in
+   [When to update the title or body](#when-to-update-the-title-or-body) whenever new
+   commits, material review decisions, or verification results make it stale.
+6. **Nothing new?** Don't post anything. Schedule the next check-in.
 
 Skip events that echo something you did yourself, such as your own replies, your own
 pushes, and the CI run your push started. Act on the result of that run, not its start.
@@ -434,8 +458,9 @@ pushes, and the CI run your push started. Act on the result of that run, not its
      rate limit). Re-run it once with `gh run rerun <run-id> --failed`.
 3. **Reproduce it locally** with the same command CI runs before you change anything, then
    show the same command passing after the fix.
-4. **Commit, push, and wait for the new run.** Don't report success until CI on the new
-   head is green.
+4. **Commit, push, and refresh the PR body.** Record current verification status and
+   update it when the new run finishes. Don't report success until CI on the new head is
+   green.
 
 "Flaky" isn't a diagnosis. Re-run a failure at most once. If it fails again, it's real:
 find the cause, or make the test deterministic within the PR's scope.

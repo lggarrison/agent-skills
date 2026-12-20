@@ -32,6 +32,9 @@ the date they landed.
 - `github`: Copilot comments that hold up are fixed and replied to, nits included, and
   each round of fixes gets a new Copilot review, up to three rounds unless the user
   asks for more.
+- `github`: keep the PR body a living review document. Recheck after every push, refresh
+  implementation details and verification evidence, preserve human additions, and
+  verify the body before requesting or re-requesting review.
 
 ## 2026-10-17
 
