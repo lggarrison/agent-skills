@@ -4,17 +4,18 @@ General-purpose [agent skills](https://agentskills.io) for Claude Code, Cursor, 
 Copilot, and other agents that read `SKILL.md` files. Free for anyone to use under the
 [MIT License](LICENSE).
 
-| Skill                                                        | Use when                                                                                                                 |
-| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| [`github`](skills/github/SKILL.md)                           | Opening a PR, updating its title or body, working through review comments, or watching a PR for comments and CI failures |
-| [`pr-review`](skills/pr-review/SKILL.md)                     | Reviewing a PR or diff, or re-reviewing after new commits: what to flag, severity, and converging over rounds            |
-| [`generating-roadmaps`](skills/generating-roadmaps/SKILL.md) | Creating, updating, or reviewing a project roadmap                                                                       |
-| [`wiki`](skills/wiki/SKILL.md)                               | Creating, ingesting into, querying, or maintaining a project wiki                                                        |
-| [`repo-setup`](skills/repo-setup/SKILL.md)                   | Bootstrapping a new repo, or auditing one for its license, security policy, templates, CI, and tooling                   |
-| [`unit-testing`](skills/unit-testing/SKILL.md)               | Writing, fixing, or reviewing unit tests, including bug-fix tests and flaky tests                                        |
-| [`e2e-testing`](skills/e2e-testing/SKILL.md)                 | Writing, debugging, or reviewing browser, CLI, or API end-to-end tests, including flaky ones                             |
-| [`roadmap-dashboard`](skills/roadmap-dashboard/SKILL.md)     | Building or refreshing a dashboard of what's completed, in progress, and not started across a project's roadmaps         |
-| [`srd-d20-rules`](skills/srd-d20-rules/SKILL.md)             | Implementing or reviewing SRD 5.2.1 mechanics, deterministic dice, rule citations, and explicit house rules              |
+| Skill                                                                                  | Use when                                                                                                                 |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| [`github`](skills/github/SKILL.md)                                                     | Opening a PR, updating its title or body, working through review comments, or watching a PR for comments and CI failures |
+| [`pr-review`](skills/pr-review/SKILL.md)                                               | Reviewing a PR or diff, or re-reviewing after new commits: what to flag, severity, and converging over rounds            |
+| [`generating-roadmaps`](skills/generating-roadmaps/SKILL.md)                           | Creating, updating, or reviewing a project roadmap                                                                       |
+| [`wiki`](skills/wiki/SKILL.md)                                                         | Creating, ingesting into, querying, or maintaining a project wiki                                                        |
+| [`repo-setup`](skills/repo-setup/SKILL.md)                                             | Bootstrapping a new repo, or auditing one for its license, security policy, templates, CI, and tooling                   |
+| [`unit-testing`](skills/unit-testing/SKILL.md)                                         | Writing, fixing, or reviewing unit tests, including bug-fix tests and flaky tests                                        |
+| [`e2e-testing`](skills/e2e-testing/SKILL.md)                                           | Writing, debugging, or reviewing browser, CLI, or API end-to-end tests, including flaky ones                             |
+| [`roadmap-dashboard`](skills/roadmap-dashboard/SKILL.md)                               | Building or refreshing a dashboard of what's completed, in progress, and not started across a project's roadmaps         |
+| [`srd-d20-rules`](skills/srd-d20-rules/SKILL.md)                                       | Implementing or reviewing SRD 5.2.1 mechanics, deterministic dice, rule citations, and explicit house rules              |
+| [`content-licensing-and-provenance`](skills/content-licensing-and-provenance/SKILL.md) | Checking content rights, source history, model use and release notices                                                   |
 
 `github` and `pr-review` refer to each other, so install them together. The same goes for
 `unit-testing` and `e2e-testing`. `roadmap-dashboard` reads roadmaps in the format
