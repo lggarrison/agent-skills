@@ -9,6 +9,9 @@ the date they landed.
 
 ### Added
 
+- `srd-d20-rules` skill: implements and tests SRD 5.2.1 mechanics using a pinned
+  Markdown reference, official rule citations, deterministic resolution, and explicit
+  house-rule approval.
 - `SECURITY.md`, `CONTRIBUTING.md`, this changelog, PR and issue templates, Dependabot,
   and a CI workflow that runs `npm run check`.
 - `.claude/skills/` symlinks to each skill, so Claude Code loads this repository's own
