@@ -9,6 +9,8 @@ the date they landed.
 
 ### Added
 
+- `content-licensing-and-provenance` guides source verification, permission checks
+  and attribution for imported and generated content.
 - `srd-d20-rules` skill: implements and tests SRD 5.2.1 mechanics using a pinned
   Markdown reference, official rule citations, deterministic resolution, and explicit
   house-rule approval.
