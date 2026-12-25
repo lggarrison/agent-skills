@@ -26,6 +26,8 @@ the date they landed.
 
 ### Changed
 
+- `github` refreshes the PR description on every push so Copilot can see what changed
+  since its last review and which checks ran.
 - `github`: branches are named `<type>/<name>/<branch-description>`, for example
   `feature/alex/csv-export`, and the description says what the branch changes, never a
   random or generated name. Types are `feature`, `fix`, `docs`, `chore`, `refactor`, and
