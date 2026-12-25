@@ -189,9 +189,10 @@ fix, or a conflict resolution. Do this even when no further review will be reque
   the template and human additions such as screenshots, notes, and issue links.
 - Keep the summary and verification steps accurate for the full diff against the base.
   Use the local head when preparing the description before a push.
-- Summarize what changed since Copilot's last review, which findings you addressed, and
-  what checks you ran. Replace the previous update in place. Before the first review,
-  cover the whole PR.
+- Before the first review, summarize the whole PR. On the first follow-up, add a short
+  paragraph at the end of `Changes` or, if there's no such section, at the end of the
+  opening summary. Describe what changed since Copilot's last review, which findings
+  you addressed, and what checks you ran. Replace that paragraph on later pushes.
 - Save the body immediately after a successful push. If Copilot automatically reviews
   new pushes, save it just **before** pushing so the review starts with current context.
   If that push fails, restore the title and body to match the remote head.
