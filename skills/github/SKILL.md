@@ -187,8 +187,10 @@ fix, or a conflict resolution. Do this even when no further review will be reque
   Use the local head when preparing the description before a push.
 - Before the first review, summarize the whole PR. On the first follow-up, add a short
   paragraph at the end of `Changes` or, if there's no such section, at the end of the
-  opening summary. Describe what changed since the last completed review, which findings
-  you addressed, and what checks you ran. Replace that paragraph on later pushes.
+  opening summary. Describe what changed since the last completed review and which
+  checks you ran. Mention addressed findings only if they're already public on the PR.
+  Keep private findings and their outcomes in the author thread. Replace the paragraph
+  on later pushes.
 - Save the body immediately after a successful push. If Copilot automatically reviews
   new pushes, save it just **before** pushing so the review starts with current context.
   If that push fails, restore the title and body to match the remote head.
