@@ -6,7 +6,7 @@ Copilot, and other agents that read `SKILL.md` files. Free for anyone to use und
 
 | Skill                                                                                  | Use when                                                                                                                 |
 | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| [`github`](skills/github/SKILL.md)                                                     | Opening or editing a PR, refreshing its description on every push, handling feedback, or watching comments and CI checks |
+| [`github`](skills/github/SKILL.md)                                                     | Opening a PR, refreshing descriptions on every push, watching CI, or getting an agent review when Copilot is unavailable |
 | [`pr-review`](skills/pr-review/SKILL.md)                                               | Reviewing a PR or diff, or re-reviewing after new commits: what to flag, severity, and converging over rounds            |
 | [`generating-roadmaps`](skills/generating-roadmaps/SKILL.md)                           | Creating, updating, or reviewing a project roadmap                                                                       |
 | [`wiki`](skills/wiki/SKILL.md)                                                         | Creating, ingesting into, querying, or maintaining a project wiki                                                        |

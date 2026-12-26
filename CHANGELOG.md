@@ -26,6 +26,8 @@ the date they landed.
 
 ### Changed
 
+- `github` starts an independent review in a fresh agent thread when Copilot is
+  unavailable. Both reviewers share the same three-round limit.
 - `github` refreshes the PR description on every push so Copilot can see what changed
   since its last review and which checks ran.
 - `github`: branches are named `<type>/<name>/<branch-description>`, for example
