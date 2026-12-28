@@ -9,6 +9,9 @@ the date they landed.
 
 ### Added
 
+- `autonomous-development` coordinates one independently reviewed PR at a time,
+  including handoffs after a merge and recovery across sessions.
+
 - `content-licensing-and-provenance` guides source verification, permission checks
   and attribution for imported and generated content.
 - `srd-d20-rules` skill: implements and tests SRD 5.2.1 mechanics using a pinned
