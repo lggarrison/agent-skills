@@ -6,6 +6,7 @@ Copilot, and other agents that read `SKILL.md` files. Free for anyone to use und
 
 | Skill                                                                                  | Use when                                                                                                                 |
 | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| [`autonomous-development`](skills/autonomous-development/SKILL.md)                     | Delivering an approved plan one PR at a time, handing off after a merge, or recovering interrupted work                  |
 | [`github`](skills/github/SKILL.md)                                                     | Opening a PR, refreshing descriptions on every push, watching CI, or getting an agent review when Copilot is unavailable |
 | [`pr-review`](skills/pr-review/SKILL.md)                                               | Reviewing a PR or diff, or re-reviewing after new commits: what to flag, severity, and converging over rounds            |
 | [`generating-roadmaps`](skills/generating-roadmaps/SKILL.md)                           | Creating, updating, or reviewing a project roadmap                                                                       |
@@ -17,7 +18,8 @@ Copilot, and other agents that read `SKILL.md` files. Free for anyone to use und
 | [`srd-d20-rules`](skills/srd-d20-rules/SKILL.md)                                       | Implementing or reviewing SRD 5.2.1 mechanics, deterministic dice, rule citations, and explicit house rules              |
 | [`content-licensing-and-provenance`](skills/content-licensing-and-provenance/SKILL.md) | Checking content rights, source history, model use and release notices                                                   |
 
-`github` and `pr-review` refer to each other, so install them together. The same goes for
+`github` and `pr-review` refer to each other, so install them together. Include both
+when installing `autonomous-development`. The same pairing advice applies to
 `unit-testing` and `e2e-testing`. `roadmap-dashboard` reads roadmaps in the format
 `generating-roadmaps` writes, so the two work well together.
 

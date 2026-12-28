@@ -10,7 +10,7 @@ import {
   readlinkSync,
   statSync,
 } from "node:fs";
-import { dirname, join, relative } from "node:path";
+import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -83,7 +83,7 @@ for (const name of readdirSync(skillsDir)) {
   const target = `../../skills/${name}`;
   if (!lstatSync(link, { throwIfNoEntry: false })?.isSymbolicLink()) {
     errors.push(`.claude/skills/${name}: missing symlink to ${target}`);
-  } else if (readlinkSync(link) !== target) {
+  } else if (readlinkSync(link).split(sep).join("/") !== target) {
     errors.push(`.claude/skills/${name}: should link to ${target}`);
   }
 }
