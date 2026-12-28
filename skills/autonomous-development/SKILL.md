@@ -23,7 +23,8 @@ write. Track the following information.
 
 - Assignment, source of authorization, owner session, workspace, branch and PR.
 - Last verified base and head commits, checks and remaining work.
-- Reviewer or review thread, round, reviewed commit, status, verdict and open findings.
+- For each round, the reviewer or thread, reviewed commit, status, verdict, findings,
+  replies and resolutions. Preserve resolved items for the next reviewer.
 - Last confirmed merge, next unfinished outcome, successor session or reason to stop.
 
 ## Resume before starting
@@ -65,11 +66,13 @@ verdict. It must be read-only. If isolation is unavailable, leave the PR open.
 
 - Retrieve pending results from the original reviewer, including private findings
   that do not appear on the PR. Silence, a closed chat or a failed request is not
-  approval. When supported, retire a finished reviewer after recording its verdict.
+  approval. Save the full review in the private handoff before retiring a reviewer.
 - Verify findings against the code, fix actionable issues and rerun checks. Follow
   the [review process](../github/SKILL.md#pr-review-process) for replies and new
-  rounds. A new head needs its own verdict. Carry the review limit across sessions and
-  reviewer changes. If exhausted without a clean verdict, stop and report what remains.
+  rounds. Give the next reviewer the prior commit, findings and responses, including
+  fixes already made. A new head needs its own verdict. Carry the review limit across
+  sessions and reviewer changes. If exhausted without a clean verdict, stop and
+  report what remains.
 - Before an authorized merge, confirm the PR belongs to this assignment, targets the
   intended base and still has the reviewed head. Require successful CI, a clean
   independent verdict, completed requested reviews, resolved review threads and all branch
