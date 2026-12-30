@@ -1,6 +1,6 @@
 ---
 name: unit-testing
-description: Writes, fixes, and reviews unit tests that check behavior, fail when the code is wrong, and give the same result on every run. Defaults to Vitest for JavaScript and TypeScript when a repo has no test runner yet. Covers proving a test can fail, test-first bug fixes, what to mock, removing nondeterminism, and fixing a failing test without weakening it. Use when adding or changing code that needs tests, fixing a bug, a unit test is failing or flaky, or reviewing tests in a diff.
+description: Writes, fixes, and reviews unit tests that check behavior, fail when the code is wrong, and give the same result on every run. Defaults to Vitest for JavaScript and TypeScript when a repo has no test runner yet. Covers regression tests, spotting fixes that overfit examples, what to mock, and removing nondeterminism. Use when adding or changing code that needs tests, fixing a bug, a unit test is failing or flaky, or reviewing tests in a diff.
 ---
 
 # Unit testing
@@ -44,6 +44,22 @@ For each behavior, think through the cases that tend to break:
 
 Write the cases the code actually handles or should handle. Don't pad the suite to raise a
 coverage number.
+
+## When each example needs its own fix
+
+If each new failing input earns another branch for that value or phrase, **stop adding
+variants**. Keep a minimal failing case and the existing assertions. State the rule from
+the requirements independently of the examples. Which facts should change the result?
+
+Probe the same rule with different incidental data, then change a fact that matters.
+For example, if free shipping starts at $50, rename an item in a $50 cart. Shipping
+should stay free. Keep the original name and lower the subtotal to $49.99. The
+discount should disappear. These probes can expose a shortcut without turning every
+item name into a permanent test.
+
+Fix the decision where those facts are available. Keep tests for distinct behavior,
+including exact values the contract requires. If the rule is unclear or the fix needs
+a wider redesign, show the counterexample and ask for a decision before expanding scope.
 
 ## How to write one
 
@@ -130,6 +146,7 @@ Before handing over tests, or when reviewing them:
 
 - [ ] Each new test was seen to fail, against the bug or a deliberate break.
 - [ ] Tests check behavior through the public interface, not internals.
+- [ ] Each special case in the fix follows from a requirement I can explain.
 - [ ] Assertions are exact, and every async call is awaited.
 - [ ] Only boundaries are mocked.
 - [ ] No real time, randomness, network, or shared state. Each test passes alone.

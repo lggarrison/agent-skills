@@ -29,6 +29,9 @@ the date they landed.
 
 ### Changed
 
+- `unit-testing` and `e2e-testing` explain when to stop adding test cases and
+  reconsider a fix that only works for the examples.
+
 - `github` starts an independent review in a fresh agent thread when Copilot is
   unavailable. Both reviewers share the same three-round limit.
 - `github` refreshes the PR description on every push so Copilot can see what changed

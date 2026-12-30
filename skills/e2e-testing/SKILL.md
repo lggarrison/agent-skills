@@ -1,6 +1,6 @@
 ---
 name: e2e-testing
-description: Writes, debugs, and reviews end-to-end tests that drive a whole app through a browser, a CLI, or an API the way a user would. Covers choosing which journeys deserve an e2e test, stable locators, waiting on conditions instead of time, isolated test data, debugging failures from traces, and fixing flaky tests at the cause. Defaults to Playwright when a repo has no e2e tool yet. Use when adding or changing an e2e test, an e2e test fails or is flaky in CI, or reviewing e2e tests in a diff.
+description: Writes, debugs, and reviews end-to-end tests that drive a whole app through a browser, a CLI, or an API the way a user would. Covers choosing journeys, detecting fixes that overfit scripted examples, stable locators, waiting on conditions, isolated data, and diagnosing flaky tests. Defaults to Playwright when a repo has no e2e tool yet. Use when adding or changing an e2e test, an e2e test fails or is flaky in CI, or reviewing e2e tests in a diff.
 ---
 
 # End-to-end testing
@@ -40,6 +40,22 @@ any tool.
 Push everything else down to unit tests: every validation rule, every formatting case,
 every branch of a calculation. An e2e suite that tries to cover all cases becomes too slow
 to run and too flaky to trust.
+
+## When the app only works for the scripted journey
+
+If each variation needs another exception in the app or a stub that supplies more
+of the expected result, **pause before extending the script**. Keep the original checks
+and a minimal reproduction. State what the user should be able to do and which
+choice or condition changes that.
+
+Try the same action through the usual controls with different data. For example, if
+a user can rename a folder they own, try another folder with a different name. Then
+try a read-only folder and check that its name stays unchanged after reloading.
+Report which decisions a fake supplied. A stub that grants access cannot prove that
+the app checked ownership.
+
+Fix the shared cause and cover variations in a unit test when possible. If the intended
+behavior is unclear or the fix exceeds the task, report the gap and ask for a decision.
 
 ## Locators
 
@@ -127,6 +143,7 @@ assertion to make it pass.
 Before handing over e2e tests, or when reviewing them:
 
 - [ ] The journey needs an e2e test. Cases a unit test can check are unit tests.
+- [ ] The report distinguishes what the user could do from what a fake supplied.
 - [ ] Locators use role, label, text, or a test ID. No CSS chains or XPath.
 - [ ] No fixed waits, forced actions, or raised global timeouts.
 - [ ] Each test creates its own unique data and passes alone and in parallel.
